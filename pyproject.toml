@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "opencode-vision-mcp"
+version = "1.0.0"
+description = "Vision MCP server for OpenCode — analyse images via OpenRouter API"
+requires-python = ">=3.10"
+dependencies = ["requests>=2.31"]
+
+[project.urls]
+Repository = "https://github.com/avdivo/opencode-vision-mcp"
+
+[project.scripts]
+opencode-vision-mcp = "opencode_vision_mcp.server:main"
