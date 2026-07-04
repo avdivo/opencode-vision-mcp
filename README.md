@@ -63,7 +63,7 @@ uv tool install --from git+https://github.com/avdivo/opencode-vision-mcp opencod
 OPENROUTER_API_KEY="sk-or-v1-..." \
   VISION_MODEL="google/gemma-4-31b-it" \
   VISION_FALLBACK_MODEL="qwen/qwen3-vl-32b-instruct" \
-  uvx opencode-vision-mcp
+  uvx --from git+https://github.com/avdivo/opencode-vision-mcp opencode-vision-mcp
 ```
 
 ## Как это работает
