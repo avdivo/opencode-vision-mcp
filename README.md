@@ -4,33 +4,42 @@ MCP-сервер для распознавания изображений. От�
 
 Использует две модели для надёжности: быструю (primary) и запасную (fallback).
 
-## Установка и запуск
+## Быстрая установка
 
-### 1. Установите `uv` (если ещё нет)
+**Linux / macOS:**
+```bash
+curl -sL https://github.com/avdivo/opencode-vision-mcp/raw/main/install.sh | bash
+```
+
+**Windows (PowerShell):**
+```powershell
+iwr https://github.com/avdivo/opencode-vision-mcp/raw/main/install.ps1 | iex
+```
+
+Скрипты установят `uv` (если нет), скачают пакет из GitHub и установят команду `opencode-vision-mcp` в систему. После установки ключ нужно будет указать в конфиге.
+
+## Ручная установка
+
+### 1. Установите `uv`
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-### 2. Получите ключ OpenRouter
-
-Зарегистрируйтесь на [openrouter.ai](https://openrouter.ai/), создайте API-ключ.
-Пополните баланс (хватит $1 надолго — ~5000 скриншотов).
-
-### 3. Запустите одной командой
+### 2. Установите пакет
 
 ```bash
-OPENROUTER_API_KEY="sk-or-v1-..." uvx opencode-vision-mcp
+uv tool install --from git+https://github.com/avdivo/opencode-vision-mcp opencode-vision-mcp
 ```
 
-### 4. Или добавьте в opencode.jsonc
+### 3. Добавьте в opencode.jsonc
 
 ```jsonc
 {
   "mcp": {
     "vision": {
-      "command": "uvx",
-      "args": ["opencode-vision-mcp"],
+      "command": "opencode-vision-mcp",
+      "args": [],
       "env": {
         "OPENROUTER_API_KEY": "sk-or-v1-..."
       },
